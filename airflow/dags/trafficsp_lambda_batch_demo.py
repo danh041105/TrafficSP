@@ -19,13 +19,8 @@ Không có phiên, hoặc phiên đã stop (DEMO_BATCH_ACTIVE=0), thì task đ�
 """
 import datetime as dt
 import json
-
 from airflow import DAG
-
-try:
-    from airflow.providers.standard.operators.bash import BashOperator
-except ImportError:                                   # Airflow 2.x
-    from airflow.operators.bash import BashOperator
+from airflow.providers.standard.operators.bash import BashOperator
 
 JOBS = "/opt/airflow/jobs"
 ENV_FILE = "/opt/lakehouse/logs/demo_lane.env"
